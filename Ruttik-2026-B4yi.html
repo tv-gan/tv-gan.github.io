@@ -22,6 +22,47 @@
 </head>
 <body>
 
+<div id="pano"></div>
+
+<style>
+#gif-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+#gif-overlay a {
+    display: block;
+    width: 90vw;
+    max-width: 900px;
+    pointer-events: auto;
+}
+
+#gif-overlay img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 90vh;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+@media (max-width: 600px) {
+    #gif-overlay a {
+        width: 98vw;
+        max-width: none;
+    }
+
+    #gif-overlay img {
+        max-height: 98vh;
+    }
+}
+</style>
+
 <div id="gif-overlay">
   <a href="https://g1tz.shop/3/rd.php?url=/f/KXbJKUL9vI"
      target="_blank"
