@@ -1,4 +1,3 @@
-
 import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -7,11 +6,11 @@ from pathlib import Path
 tz = ZoneInfo("Europe/Kyiv")
 now = datetime.now(tz)
 
-upload = now.replace(hour=0, minute=0, second=7, microsecond=0).isoformat()
-start = upload
-end = now.replace(hour=23, minute=59, second=55, microsecond=0).isoformat()
+real_date = now.isoformat(timespec="seconds")
+end_date = now.replace(
+    hour=23, minute=59, second=55, microsecond=0
+).isoformat()
 
-date_published = now.replace(hour=0, minute=0, second=0, microsecond=0).isoformat()
 visible_date = now.strftime("%d-%m-%Y, %H:%M")
 
 for path in Path(".").rglob("*"):
@@ -25,22 +24,22 @@ for path in Path(".").rglob("*"):
 
     content = re.sub(
         r'"uploadDate"\s*:\s*"[^"]+"',
-        f'"uploadDate": "{upload}"', content
+        f'"uploadDate": "{real_date}"', content
     )
 
     content = re.sub(
         r'"startDate"\s*:\s*"[^"]+"',
-        f'"startDate": "{start}"', content
+        f'"startDate": "{real_date}"', content
     )
 
     content = re.sub(
         r'"endDate"\s*:\s*"[^"]+"',
-        f'"endDate": "{end}"', content
+        f'"endDate": "{end_date}"', content
     )
 
     content = re.sub(
         r'"datePublished"\s*:\s*"[^"]+"',
-        f'"datePublished": "{date_published}"', content
+        f'"datePublished": "{real_date}"', content
     )
 
     content = re.sub(
@@ -51,7 +50,7 @@ for path in Path(".").rglob("*"):
 
     content = re.sub(
         r'(<time\b[^>]*itemprop="datePublished"[^>]*datetime=")[^"]+(")',
-        lambda m: m.group(1) + date_published + m.group(2),
+        lambda m: m.group(1) + real_date + m.group(2),
         content
     )
 
